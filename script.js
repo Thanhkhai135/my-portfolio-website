@@ -2,33 +2,50 @@ document.querySelectorAll("video").forEach((video) => {
   video.setAttribute("controlsList", "nodownload");
 });
 
-document.querySelectorAll(".masonry-gallery video").forEach((video) => {
-  const captureFrame = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = video.videoWidth;
-    canvas.height = video.videoHeight;
-    if (!canvas.width || !canvas.height) return;
-    const ctx = canvas.getContext("2d");
-    ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-    try {
-      video.poster = canvas.toDataURL("image/jpeg", 0.75);
-    } catch (error) {
-      // canvas tainted by cross-origin source; skip silently
+const galleryVideos = [...document.querySelectorAll(".masonry-gallery video")];
+
+if (galleryVideos.length) {
+  const generatePoster = (video) => {
+    const captureFrame = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      if (!canvas.width || !canvas.height) return;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      try {
+        video.poster = canvas.toDataURL("image/jpeg", 0.75);
+      } catch (error) {
+        // canvas tainted by cross-origin source; skip silently
+      }
+    };
+
+    const seekToFrame = () => {
+      video.currentTime = Math.min(0.5, (video.duration || 1) / 4);
+    };
+
+    video.addEventListener("seeked", captureFrame, { once: true });
+
+    if (video.readyState >= 1) {
+      seekToFrame();
+    } else {
+      video.addEventListener("loadedmetadata", seekToFrame, { once: true });
     }
   };
 
-  const seekToFrame = () => {
-    video.currentTime = Math.min(0.5, (video.duration || 1) / 4);
-  };
+  const posterObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        posterObserver.unobserve(entry.target);
+        generatePoster(entry.target);
+      });
+    },
+    { rootMargin: "300px 0px" }
+  );
 
-  video.addEventListener("seeked", captureFrame, { once: true });
-
-  if (video.readyState >= 1) {
-    seekToFrame();
-  } else {
-    video.addEventListener("loadedmetadata", seekToFrame, { once: true });
-  }
-});
+  galleryVideos.forEach((video) => posterObserver.observe(video));
+}
 
 document.addEventListener("contextmenu", (event) => {
   if (event.target.tagName === "IMG" || event.target.tagName === "VIDEO") {

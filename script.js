@@ -149,7 +149,7 @@ const revealObserver = new IntersectionObserver(
       }
     });
   },
-  { threshold: 0.16 }
+  { threshold: 0, rootMargin: "0px 0px -10% 0px" }
 );
 
 revealItems.forEach((item) => revealObserver.observe(item));

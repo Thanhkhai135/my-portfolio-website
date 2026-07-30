@@ -14,6 +14,16 @@ document.addEventListener("dragstart", (event) => {
   }
 });
 
+const heroVideo = document.querySelector("[data-hero-video]");
+
+if (heroVideo) {
+  if (heroVideo.readyState >= 3) {
+    heroVideo.classList.add("is-ready");
+  } else {
+    heroVideo.addEventListener("canplay", () => heroVideo.classList.add("is-ready"), { once: true });
+  }
+}
+
 const header = document.querySelector("[data-header]");
 const nav = document.querySelector("[data-nav]");
 const menuToggle = document.querySelector("[data-menu-toggle]");

@@ -331,6 +331,34 @@ if (galleryRoot) {
   syncHeaderHeight();
   window.addEventListener("resize", syncHeaderHeight);
 
+  /* Row-by-row masonry: item 1,2,3 across the first row, 4,5,6 next, so the
+     order always follows the file numbering. DOM order is kept in data-idx. */
+  const grids = [...galleryRoot.querySelectorAll(".gallery-grid")];
+  grids.forEach((grid) => {
+    [...grid.children].forEach((item, index) => { item.dataset.idx = String(index); });
+  });
+  const mq = window.matchMedia("(max-width: 920px)");
+  let laidOutCols = 0;
+  const layoutGrids = () => {
+    const cols = mq.matches ? 2 : 3;
+    if (cols === laidOutCols) return;
+    laidOutCols = cols;
+    grids.forEach((grid) => {
+      const items = [...grid.querySelectorAll(".gallery-item")].sort((a, b) => a.dataset.idx - b.dataset.idx);
+      grid.classList.add("is-cols");
+      grid.replaceChildren();
+      const columns = Array.from({ length: cols }, () => {
+        const col = document.createElement("div");
+        col.className = "gallery-col";
+        grid.append(col);
+        return col;
+      });
+      items.forEach((item, index) => columns[index % cols].append(item));
+    });
+  };
+  layoutGrids();
+  mq.addEventListener("change", layoutGrids);
+
   const showTab = (key, { focus = false, updateHash = true, scroll = true } = {}) => {
     const tab = tabs.find((item) => item.dataset.galleryTab === key) || tabs[0];
     const target = tab.dataset.galleryTab;
@@ -351,7 +379,7 @@ if (galleryRoot) {
         return;
       }
       panel.hidden = false;
-      panel.querySelectorAll(".gallery-item").forEach((item, index) => item.style.setProperty("--i", index));
+      panel.querySelectorAll(".gallery-item").forEach((item) => item.style.setProperty("--i", item.dataset.idx));
       panel.classList.remove("is-entering");
       void panel.offsetWidth;
       panel.classList.add("is-entering");
@@ -440,7 +468,7 @@ if (galleryRoot) {
     const item = event.target.closest("button.gallery-item");
     if (!item) return;
     const panel = item.closest("[data-gallery-panel]");
-    list = [...panel.querySelectorAll("button.gallery-item")];
+    list = [...panel.querySelectorAll("button.gallery-item")].sort((a, b) => a.dataset.idx - b.dataset.idx);
     current = list.indexOf(item);
     opener = item;
     render();

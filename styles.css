@@ -1502,6 +1502,18 @@ body.lightbox-open {
   column-gap: 12px;
 }
 
+.gallery-grid.is-cols {
+  display: flex;
+  align-items: flex-start;
+  column-count: auto;
+  column-gap: 12px;
+}
+
+.gallery-col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 .gallery-item {
   display: block;
   width: 100%;
@@ -1639,7 +1651,8 @@ button.gallery-item:hover img {
     font-size: 0.86rem;
   }
 
-  .gallery-grid {
+  .gallery-grid,
+  .gallery-grid.is-cols {
     column-gap: 8px;
   }
 

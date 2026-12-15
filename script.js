@@ -315,3 +315,160 @@ if (skillsModal) {
     if (event.key === "ArrowRight") setSlide(activeSlide + 1);
   });
 }
+
+/* ===== Gallery page: category tabs + lightbox ===== */
+const galleryRoot = document.querySelector("[data-gallery]");
+
+if (galleryRoot) {
+  const tabs = [...galleryRoot.querySelectorAll("[data-gallery-tab]")];
+  const panels = [...galleryRoot.querySelectorAll("[data-gallery-panel]")];
+  const tabsWrap = galleryRoot.querySelector("[data-gallery-tabs-wrap]");
+  const siteHeader = document.querySelector("[data-header]");
+
+  const syncHeaderHeight = () => {
+    if (siteHeader) document.documentElement.style.setProperty("--header-h", `${siteHeader.offsetHeight}px`);
+  };
+  syncHeaderHeight();
+  window.addEventListener("resize", syncHeaderHeight);
+
+  const showTab = (key, { focus = false, updateHash = true, scroll = true } = {}) => {
+    const tab = tabs.find((item) => item.dataset.galleryTab === key) || tabs[0];
+    const target = tab.dataset.galleryTab;
+
+    tabs.forEach((item) => {
+      const active = item === tab;
+      item.classList.toggle("is-active", active);
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+    });
+
+    panels.forEach((panel) => {
+      const active = panel.dataset.galleryPanel === target;
+      if (!active) {
+        panel.querySelectorAll("video").forEach((video) => video.pause());
+        panel.hidden = true;
+        panel.classList.remove("is-entering");
+        return;
+      }
+      panel.hidden = false;
+      panel.querySelectorAll(".gallery-item").forEach((item, index) => item.style.setProperty("--i", index));
+      panel.classList.remove("is-entering");
+      void panel.offsetWidth;
+      panel.classList.add("is-entering");
+    });
+
+    if (updateHash) history.replaceState(null, "", `#${target}`);
+    if (focus) tab.focus();
+    tab.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+
+    if (scroll && tabsWrap) {
+      const top = galleryRoot.getBoundingClientRect().top + window.scrollY;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: "auto" });
+    }
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => showTab(tab.dataset.galleryTab));
+    tab.addEventListener("keydown", (event) => {
+      let next = null;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      showTab(tabs[next].dataset.galleryTab, { focus: true });
+    });
+  });
+
+  const fromHash = () => {
+    const key = window.location.hash.replace("#", "");
+    showTab(tabs.some((tab) => tab.dataset.galleryTab === key) ? key : tabs[0].dataset.galleryTab, {
+      updateHash: false,
+      scroll: false,
+    });
+  };
+  fromHash();
+  window.addEventListener("hashchange", fromHash);
+
+  /* Lightbox (images of the active tab only) */
+  const box = document.createElement("div");
+  box.className = "gl-lightbox";
+  box.setAttribute("role", "dialog");
+  box.setAttribute("aria-modal", "true");
+  box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML =
+    '<button class="gl-btn gl-close" type="button" aria-label="Close">×</button>' +
+    '<button class="gl-btn gl-prev" type="button" aria-label="Previous photo">‹</button>' +
+    '<img alt="" />' +
+    '<button class="gl-btn gl-next" type="button" aria-label="Next photo">›</button>' +
+    '<div class="gl-counter" aria-live="polite"></div>';
+  document.body.append(box);
+
+  const boxImg = box.querySelector("img");
+  const counter = box.querySelector(".gl-counter");
+  let list = [];
+  let current = 0;
+  let opener = null;
+
+  const preload = (index) => {
+    const item = list[index];
+    if (item) new Image().src = item.dataset.full;
+  };
+
+  const render = () => {
+    const item = list[current];
+    boxImg.src = item.dataset.full;
+    boxImg.alt = item.querySelector("img")?.alt || "";
+    counter.textContent = `${current + 1} / ${list.length}`;
+    preload((current + 1) % list.length);
+    preload((current - 1 + list.length) % list.length);
+  };
+
+  const step = (delta) => {
+    current = (current + delta + list.length) % list.length;
+    render();
+  };
+
+  const closeBox = () => {
+    box.classList.remove("is-open");
+    document.body.classList.remove("lightbox-open");
+    opener?.focus({ preventScroll: true });
+  };
+
+  galleryRoot.addEventListener("click", (event) => {
+    const item = event.target.closest("button.gallery-item");
+    if (!item) return;
+    const panel = item.closest("[data-gallery-panel]");
+    list = [...panel.querySelectorAll("button.gallery-item")];
+    current = list.indexOf(item);
+    opener = item;
+    render();
+    box.classList.add("is-open");
+    document.body.classList.add("lightbox-open");
+    box.querySelector(".gl-close").focus({ preventScroll: true });
+  });
+
+  box.querySelector(".gl-close").addEventListener("click", closeBox);
+  box.querySelector(".gl-prev").addEventListener("click", () => step(-1));
+  box.querySelector(".gl-next").addEventListener("click", () => step(1));
+  box.addEventListener("click", (event) => {
+    if (event.target === box) closeBox();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!box.classList.contains("is-open")) return;
+    if (event.key === "Escape") closeBox();
+    if (event.key === "ArrowLeft") step(-1);
+    if (event.key === "ArrowRight") step(1);
+  });
+
+  let touchX = null;
+  box.addEventListener("touchstart", (event) => { touchX = event.touches[0].clientX; }, { passive: true });
+  box.addEventListener("touchend", (event) => {
+    if (touchX === null) return;
+    const dx = event.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+  });
+}

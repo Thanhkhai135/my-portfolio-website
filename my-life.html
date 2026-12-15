@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>My Life | My Portfolio Website</title>
+    <title>Gallery | My Portfolio Website</title>
+    <meta name="description" content="Photos and short clips from Green Bay Phu Quoc, Mia Luxury Collection, Silverland Hospitality and everyday moments." />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="inner-page">
@@ -20,7 +21,7 @@
         <a href="index.html">Home</a>
         <a href="experience.html">Experience</a>
         <a href="projects.html">Project</a>
-        <a href="my-life.html">My Life</a>
+        <a href="my-life.html">Gallery</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
@@ -29,45 +30,325 @@
       <section class="page-hero">
         <div class="container page-hero-grid">
           <div class="reveal">
-            <p class="eyebrow">My Life</p>
-            <h1>A personal space for real moments<br />behind the work.</h1>
+            <p class="eyebrow">Gallery</p>
+            <h1>Moments behind<br />the work.</h1>
           </div>
           <p class="page-hero-copy reveal" style="--delay: 120ms">
-            A warmer look at travel, friendships, creative energy, and the everyday moments that shape
-            how I see people, stories, and culture.
+            Photos and short clips from the resorts and hotels I have worked with, plus the travel,
+            friendships, and everyday moments that shape how I see people, stories, and culture.
           </p>
         </div>
       </section>
 
-      <section class="section project-band">
-        <div class="container reveal" style="--delay: 120ms">
-          <div class="masonry-gallery">
-            <img src="assets/My%20life/1.JPG" alt="Personal life moment" />
-            <img src="assets/My%20life/2.jpg" alt="Personal life moment" />
-            <img src="assets/My%20life/3.JPG" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_1.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/6.jpg" alt="Personal life moment" />
-            <img src="assets/My%20life/7.jpg" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_2.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/8.PNG" alt="Personal life moment" />
-            <img src="assets/My%20life/9.jpg" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_4.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/12.jpg" alt="Personal life moment" />
-            <img src="assets/My%20life/13.JPG" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_5.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/14.JPG" alt="Personal life moment" />
-            <img src="assets/My%20life/15.jpg" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_7.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/17.JPG" alt="Personal life moment" />
-            <img src="assets/My%20life/18.jpg" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_8.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/19.jpg" alt="Personal life moment" />
-            <img src="assets/My%20life/20.PNG" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_10.mp4" type="video/mp4" /></video>
-            <img src="assets/My%20life/21.png" alt="Personal life moment" />
-            <video controls preload="metadata"><source src="assets/My%20life/Video_11.mp4" type="video/mp4" /></video>
-            <video controls preload="metadata"><source src="assets/My%20life/Video_12.mp4" type="video/mp4" /></video>
+      <section class="section project-band gallery-section" data-gallery>
+        <div class="container">
+          <div class="gallery-tabs-wrap" data-gallery-tabs-wrap>
+            <div class="gallery-tabs" role="tablist" aria-label="Gallery categories">
+          <button class="gallery-tab is-active" type="button" role="tab" id="tab-green-bay" aria-controls="panel-green-bay" aria-selected="true" tabindex="0" data-gallery-tab="green-bay">Green Bay Phu Quoc <span class="gallery-count">24</span></button>
+          <button class="gallery-tab" type="button" role="tab" id="tab-mia" aria-controls="panel-mia" aria-selected="false" tabindex="-1" data-gallery-tab="mia">Mia Luxury Collection <span class="gallery-count">14</span></button>
+          <button class="gallery-tab" type="button" role="tab" id="tab-silverland" aria-controls="panel-silverland" aria-selected="false" tabindex="-1" data-gallery-tab="silverland">Silverland Hospitality <span class="gallery-count">9</span></button>
+          <button class="gallery-tab" type="button" role="tab" id="tab-my-life" aria-controls="panel-my-life" aria-selected="false" tabindex="-1" data-gallery-tab="my-life">My Life <span class="gallery-count">47</span></button>
+            </div>
           </div>
+
+        <div class="gallery-panel" role="tabpanel" id="panel-green-bay" aria-labelledby="tab-green-bay" data-gallery-panel="green-bay">
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-01.webp" aria-label="Open Green Bay Phu Quoc Resort photo 1">
+              <img src="assets/gallery/green-bay/green-bay-01-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 1" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-02.webp" aria-label="Open Green Bay Phu Quoc Resort photo 2">
+              <img src="assets/gallery/green-bay/green-bay-02-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 2" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-03.webp" aria-label="Open Green Bay Phu Quoc Resort photo 3">
+              <img src="assets/gallery/green-bay/green-bay-03-thumb.webp" width="478" height="720" alt="Green Bay Phu Quoc Resort photo 3" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-04.webp" aria-label="Open Green Bay Phu Quoc Resort photo 4">
+              <img src="assets/gallery/green-bay/green-bay-04-thumb.webp" width="540" height="720" alt="Green Bay Phu Quoc Resort photo 4" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-05.webp" aria-label="Open Green Bay Phu Quoc Resort photo 5">
+              <img src="assets/gallery/green-bay/green-bay-05-thumb.webp" width="720" height="540" alt="Green Bay Phu Quoc Resort photo 5" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-06.webp" aria-label="Open Green Bay Phu Quoc Resort photo 6">
+              <img src="assets/gallery/green-bay/green-bay-06-thumb.webp" width="720" height="539" alt="Green Bay Phu Quoc Resort photo 6" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-07.webp" aria-label="Open Green Bay Phu Quoc Resort photo 7">
+              <img src="assets/gallery/green-bay/green-bay-07-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 7" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/green-bay-video-1-poster.jpg" aria-label="Green Bay Phu Quoc Resort video 1"><source src="assets/gallery/videos/green-bay-video-1.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-08.webp" aria-label="Open Green Bay Phu Quoc Resort photo 8">
+              <img src="assets/gallery/green-bay/green-bay-08-thumb.webp" width="720" height="540" alt="Green Bay Phu Quoc Resort photo 8" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-09.webp" aria-label="Open Green Bay Phu Quoc Resort photo 9">
+              <img src="assets/gallery/green-bay/green-bay-09-thumb.webp" width="720" height="480" alt="Green Bay Phu Quoc Resort photo 9" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-10.webp" aria-label="Open Green Bay Phu Quoc Resort photo 10">
+              <img src="assets/gallery/green-bay/green-bay-10-thumb.webp" width="720" height="480" alt="Green Bay Phu Quoc Resort photo 10" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-11.webp" aria-label="Open Green Bay Phu Quoc Resort photo 11">
+              <img src="assets/gallery/green-bay/green-bay-11-thumb.webp" width="720" height="540" alt="Green Bay Phu Quoc Resort photo 11" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-12.webp" aria-label="Open Green Bay Phu Quoc Resort photo 12">
+              <img src="assets/gallery/green-bay/green-bay-12-thumb.webp" width="720" height="481" alt="Green Bay Phu Quoc Resort photo 12" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-13.webp" aria-label="Open Green Bay Phu Quoc Resort photo 13">
+              <img src="assets/gallery/green-bay/green-bay-13-thumb.webp" width="720" height="540" alt="Green Bay Phu Quoc Resort photo 13" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-14.webp" aria-label="Open Green Bay Phu Quoc Resort photo 14">
+              <img src="assets/gallery/green-bay/green-bay-14-thumb.webp" width="540" height="720" alt="Green Bay Phu Quoc Resort photo 14" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-15.webp" aria-label="Open Green Bay Phu Quoc Resort photo 15">
+              <img src="assets/gallery/green-bay/green-bay-15-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 15" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/green-bay-video-2-poster.jpg" aria-label="Green Bay Phu Quoc Resort video 2"><source src="assets/gallery/videos/green-bay-video-2.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-16.webp" aria-label="Open Green Bay Phu Quoc Resort photo 16">
+              <img src="assets/gallery/green-bay/green-bay-16-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 16" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-17.webp" aria-label="Open Green Bay Phu Quoc Resort photo 17">
+              <img src="assets/gallery/green-bay/green-bay-17-thumb.webp" width="720" height="720" alt="Green Bay Phu Quoc Resort photo 17" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-18.webp" aria-label="Open Green Bay Phu Quoc Resort photo 18">
+              <img src="assets/gallery/green-bay/green-bay-18-thumb.webp" width="720" height="509" alt="Green Bay Phu Quoc Resort photo 18" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-19.webp" aria-label="Open Green Bay Phu Quoc Resort photo 19">
+              <img src="assets/gallery/green-bay/green-bay-19-thumb.webp" width="509" height="720" alt="Green Bay Phu Quoc Resort photo 19" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-20.webp" aria-label="Open Green Bay Phu Quoc Resort photo 20">
+              <img src="assets/gallery/green-bay/green-bay-20-thumb.webp" width="720" height="509" alt="Green Bay Phu Quoc Resort photo 20" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-21.webp" aria-label="Open Green Bay Phu Quoc Resort photo 21">
+              <img src="assets/gallery/green-bay/green-bay-21-thumb.webp" width="509" height="720" alt="Green Bay Phu Quoc Resort photo 21" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/green-bay/green-bay-22.webp" aria-label="Open Green Bay Phu Quoc Resort photo 22">
+              <img src="assets/gallery/green-bay/green-bay-22-thumb.webp" width="540" height="720" alt="Green Bay Phu Quoc Resort photo 22" loading="lazy" decoding="async" />
+            </button>
+          </div>
+        </div>
+        <div class="gallery-panel" role="tabpanel" id="panel-mia" aria-labelledby="tab-mia" data-gallery-panel="mia" hidden>
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-01.webp" aria-label="Open Mia Luxury Collection photo 1">
+              <img src="assets/gallery/mia/mia-01-thumb.webp" width="720" height="480" alt="Mia Luxury Collection photo 1" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-02.webp" aria-label="Open Mia Luxury Collection photo 2">
+              <img src="assets/gallery/mia/mia-02-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 2" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-03.webp" aria-label="Open Mia Luxury Collection photo 3">
+              <img src="assets/gallery/mia/mia-03-thumb.webp" width="480" height="720" alt="Mia Luxury Collection photo 3" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-04.webp" aria-label="Open Mia Luxury Collection photo 4">
+              <img src="assets/gallery/mia/mia-04-thumb.webp" width="540" height="720" alt="Mia Luxury Collection photo 4" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-05.webp" aria-label="Open Mia Luxury Collection photo 5">
+              <img src="assets/gallery/mia/mia-05-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 5" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-06.webp" aria-label="Open Mia Luxury Collection photo 6">
+              <img src="assets/gallery/mia/mia-06-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 6" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-07.webp" aria-label="Open Mia Luxury Collection photo 7">
+              <img src="assets/gallery/mia/mia-07-thumb.webp" width="720" height="540" alt="Mia Luxury Collection photo 7" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-08.webp" aria-label="Open Mia Luxury Collection photo 8">
+              <img src="assets/gallery/mia/mia-08-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 8" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-09.webp" aria-label="Open Mia Luxury Collection photo 9">
+              <img src="assets/gallery/mia/mia-09-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 9" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-10.webp" aria-label="Open Mia Luxury Collection photo 10">
+              <img src="assets/gallery/mia/mia-10-thumb.webp" width="540" height="720" alt="Mia Luxury Collection photo 10" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-11.webp" aria-label="Open Mia Luxury Collection photo 11">
+              <img src="assets/gallery/mia/mia-11-thumb.webp" width="405" height="720" alt="Mia Luxury Collection photo 11" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-12.webp" aria-label="Open Mia Luxury Collection photo 12">
+              <img src="assets/gallery/mia/mia-12-thumb.webp" width="720" height="480" alt="Mia Luxury Collection photo 12" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-13.webp" aria-label="Open Mia Luxury Collection photo 13">
+              <img src="assets/gallery/mia/mia-13-thumb.webp" width="720" height="480" alt="Mia Luxury Collection photo 13" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/mia/mia-14.webp" aria-label="Open Mia Luxury Collection photo 14">
+              <img src="assets/gallery/mia/mia-14-thumb.webp" width="540" height="720" alt="Mia Luxury Collection photo 14" loading="lazy" decoding="async" />
+            </button>
+          </div>
+        </div>
+        <div class="gallery-panel" role="tabpanel" id="panel-silverland" aria-labelledby="tab-silverland" data-gallery-panel="silverland" hidden>
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-01.webp" aria-label="Open Silverland Hospitality photo 1">
+              <img src="assets/gallery/silverland/silverland-01-thumb.webp" width="540" height="720" alt="Silverland Hospitality photo 1" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-02.webp" aria-label="Open Silverland Hospitality photo 2">
+              <img src="assets/gallery/silverland/silverland-02-thumb.webp" width="540" height="720" alt="Silverland Hospitality photo 2" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-03.webp" aria-label="Open Silverland Hospitality photo 3">
+              <img src="assets/gallery/silverland/silverland-03-thumb.webp" width="720" height="480" alt="Silverland Hospitality photo 3" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-04.webp" aria-label="Open Silverland Hospitality photo 4">
+              <img src="assets/gallery/silverland/silverland-04-thumb.webp" width="720" height="720" alt="Silverland Hospitality photo 4" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-05.webp" aria-label="Open Silverland Hospitality photo 5">
+              <img src="assets/gallery/silverland/silverland-05-thumb.webp" width="720" height="480" alt="Silverland Hospitality photo 5" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-06.webp" aria-label="Open Silverland Hospitality photo 6">
+              <img src="assets/gallery/silverland/silverland-06-thumb.webp" width="720" height="480" alt="Silverland Hospitality photo 6" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-07.webp" aria-label="Open Silverland Hospitality photo 7">
+              <img src="assets/gallery/silverland/silverland-07-thumb.webp" width="720" height="480" alt="Silverland Hospitality photo 7" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-08.webp" aria-label="Open Silverland Hospitality photo 8">
+              <img src="assets/gallery/silverland/silverland-08-thumb.webp" width="472" height="720" alt="Silverland Hospitality photo 8" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/silverland/silverland-09.webp" aria-label="Open Silverland Hospitality photo 9">
+              <img src="assets/gallery/silverland/silverland-09-thumb.webp" width="720" height="720" alt="Silverland Hospitality photo 9" loading="lazy" decoding="async" />
+            </button>
+          </div>
+        </div>
+        <div class="gallery-panel" role="tabpanel" id="panel-my-life" aria-labelledby="tab-my-life" data-gallery-panel="my-life" hidden>
+          <div class="gallery-grid">
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-01.webp" aria-label="Open My Life photo 1">
+              <img src="assets/gallery/my-life/my-life-01-thumb.webp" width="405" height="720" alt="My Life photo 1" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-02.webp" aria-label="Open My Life photo 2">
+              <img src="assets/gallery/my-life/my-life-02-thumb.webp" width="576" height="720" alt="My Life photo 2" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-03.webp" aria-label="Open My Life photo 3">
+              <img src="assets/gallery/my-life/my-life-03-thumb.webp" width="576" height="720" alt="My Life photo 3" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-04.webp" aria-label="Open My Life photo 4">
+              <img src="assets/gallery/my-life/my-life-04-thumb.webp" width="540" height="720" alt="My Life photo 4" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-05.webp" aria-label="Open My Life photo 5">
+              <img src="assets/gallery/my-life/my-life-05-thumb.webp" width="540" height="720" alt="My Life photo 5" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-06.webp" aria-label="Open My Life photo 6">
+              <img src="assets/gallery/my-life/my-life-06-thumb.webp" width="576" height="720" alt="My Life photo 6" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-1-poster.jpg" aria-label="My Life video 1"><source src="assets/gallery/videos/my-life-video-1.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-07.webp" aria-label="Open My Life photo 7">
+              <img src="assets/gallery/my-life/my-life-07-thumb.webp" width="720" height="480" alt="My Life photo 7" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-08.webp" aria-label="Open My Life photo 8">
+              <img src="assets/gallery/my-life/my-life-08-thumb.webp" width="720" height="576" alt="My Life photo 8" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-09.webp" aria-label="Open My Life photo 9">
+              <img src="assets/gallery/my-life/my-life-09-thumb.webp" width="576" height="720" alt="My Life photo 9" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-10.webp" aria-label="Open My Life photo 10">
+              <img src="assets/gallery/my-life/my-life-10-thumb.webp" width="405" height="720" alt="My Life photo 10" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-11.webp" aria-label="Open My Life photo 11">
+              <img src="assets/gallery/my-life/my-life-11-thumb.webp" width="540" height="720" alt="My Life photo 11" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-12.webp" aria-label="Open My Life photo 12">
+              <img src="assets/gallery/my-life/my-life-12-thumb.webp" width="405" height="720" alt="My Life photo 12" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-2-poster.jpg" aria-label="My Life video 2"><source src="assets/gallery/videos/my-life-video-2.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-13.webp" aria-label="Open My Life photo 13">
+              <img src="assets/gallery/my-life/my-life-13-thumb.webp" width="540" height="720" alt="My Life photo 13" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-14.webp" aria-label="Open My Life photo 14">
+              <img src="assets/gallery/my-life/my-life-14-thumb.webp" width="405" height="720" alt="My Life photo 14" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-15.webp" aria-label="Open My Life photo 15">
+              <img src="assets/gallery/my-life/my-life-15-thumb.webp" width="540" height="720" alt="My Life photo 15" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-16.webp" aria-label="Open My Life photo 16">
+              <img src="assets/gallery/my-life/my-life-16-thumb.webp" width="720" height="605" alt="My Life photo 16" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-17.webp" aria-label="Open My Life photo 17">
+              <img src="assets/gallery/my-life/my-life-17-thumb.webp" width="554" height="720" alt="My Life photo 17" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-18.webp" aria-label="Open My Life photo 18">
+              <img src="assets/gallery/my-life/my-life-18-thumb.webp" width="719" height="720" alt="My Life photo 18" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-3-poster.jpg" aria-label="My Life video 3"><source src="assets/gallery/videos/my-life-video-3.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-19.webp" aria-label="Open My Life photo 19">
+              <img src="assets/gallery/my-life/my-life-19-thumb.webp" width="576" height="720" alt="My Life photo 19" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-20.webp" aria-label="Open My Life photo 20">
+              <img src="assets/gallery/my-life/my-life-20-thumb.webp" width="576" height="720" alt="My Life photo 20" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-21.webp" aria-label="Open My Life photo 21">
+              <img src="assets/gallery/my-life/my-life-21-thumb.webp" width="540" height="720" alt="My Life photo 21" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-22.webp" aria-label="Open My Life photo 22">
+              <img src="assets/gallery/my-life/my-life-22-thumb.webp" width="540" height="720" alt="My Life photo 22" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-23.webp" aria-label="Open My Life photo 23">
+              <img src="assets/gallery/my-life/my-life-23-thumb.webp" width="576" height="720" alt="My Life photo 23" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-4-poster.jpg" aria-label="My Life video 4"><source src="assets/gallery/videos/my-life-video-4.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-24.webp" aria-label="Open My Life photo 24">
+              <img src="assets/gallery/my-life/my-life-24-thumb.webp" width="576" height="720" alt="My Life photo 24" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-25.webp" aria-label="Open My Life photo 25">
+              <img src="assets/gallery/my-life/my-life-25-thumb.webp" width="720" height="720" alt="My Life photo 25" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-26.webp" aria-label="Open My Life photo 26">
+              <img src="assets/gallery/my-life/my-life-26-thumb.webp" width="576" height="720" alt="My Life photo 26" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-27.webp" aria-label="Open My Life photo 27">
+              <img src="assets/gallery/my-life/my-life-27-thumb.webp" width="576" height="720" alt="My Life photo 27" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-28.webp" aria-label="Open My Life photo 28">
+              <img src="assets/gallery/my-life/my-life-28-thumb.webp" width="720" height="720" alt="My Life photo 28" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-29.webp" aria-label="Open My Life photo 29">
+              <img src="assets/gallery/my-life/my-life-29-thumb.webp" width="540" height="720" alt="My Life photo 29" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-5-poster.jpg" aria-label="My Life video 5"><source src="assets/gallery/videos/my-life-video-5.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-30.webp" aria-label="Open My Life photo 30">
+              <img src="assets/gallery/my-life/my-life-30-thumb.webp" width="449" height="720" alt="My Life photo 30" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-31.webp" aria-label="Open My Life photo 31">
+              <img src="assets/gallery/my-life/my-life-31-thumb.webp" width="554" height="720" alt="My Life photo 31" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-32.webp" aria-label="Open My Life photo 32">
+              <img src="assets/gallery/my-life/my-life-32-thumb.webp" width="576" height="720" alt="My Life photo 32" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-33.webp" aria-label="Open My Life photo 33">
+              <img src="assets/gallery/my-life/my-life-33-thumb.webp" width="540" height="720" alt="My Life photo 33" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-34.webp" aria-label="Open My Life photo 34">
+              <img src="assets/gallery/my-life/my-life-34-thumb.webp" width="540" height="720" alt="My Life photo 34" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-35.webp" aria-label="Open My Life photo 35">
+              <img src="assets/gallery/my-life/my-life-35-thumb.webp" width="720" height="720" alt="My Life photo 35" loading="lazy" decoding="async" />
+            </button>
+            <div class="gallery-item gallery-video">
+              <video controls playsinline preload="none" width="720" height="1280" poster="assets/gallery/videos/my-life-video-6-poster.jpg" aria-label="My Life video 6"><source src="assets/gallery/videos/my-life-video-6.mp4" type="video/mp4" /></video>
+            </div>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-36.webp" aria-label="Open My Life photo 36">
+              <img src="assets/gallery/my-life/my-life-36-thumb.webp" width="612" height="720" alt="My Life photo 36" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-37.webp" aria-label="Open My Life photo 37">
+              <img src="assets/gallery/my-life/my-life-37-thumb.webp" width="540" height="720" alt="My Life photo 37" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-38.webp" aria-label="Open My Life photo 38">
+              <img src="assets/gallery/my-life/my-life-38-thumb.webp" width="720" height="694" alt="My Life photo 38" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-39.webp" aria-label="Open My Life photo 39">
+              <img src="assets/gallery/my-life/my-life-39-thumb.webp" width="720" height="720" alt="My Life photo 39" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-40.webp" aria-label="Open My Life photo 40">
+              <img src="assets/gallery/my-life/my-life-40-thumb.webp" width="718" height="720" alt="My Life photo 40" loading="lazy" decoding="async" />
+            </button>
+            <button class="gallery-item" type="button" data-full="assets/gallery/my-life/my-life-41.webp" aria-label="Open My Life photo 41">
+              <img src="assets/gallery/my-life/my-life-41-thumb.webp" width="720" height="631" alt="My Life photo 41" loading="lazy" decoding="async" />
+            </button>
+          </div>
+        </div>
         </div>
       </section>
     </main>

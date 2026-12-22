@@ -1710,3 +1710,26 @@ button.gallery-item:hover img {
     object-position: 62% 30%;
   }
 }
+
+/* Gallery hero: slow one-way zoom in (no zoom out, no loop) */
+.gallery-hero .hero-media img {
+  transform: scale(1);
+  transform-origin: 62% 40%;
+  animation: galleryHeroZoom 24s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s both;
+  will-change: transform;
+}
+
+@keyframes galleryHeroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.14);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-hero .hero-media img {
+    animation: none;
+  }
+}

@@ -1685,3 +1685,28 @@ button.gallery-item:hover img {
     right: 14px;
   }
 }
+
+/* Gallery hero (photo background, same look as home) */
+.gallery-hero {
+  min-height: 78vh;
+}
+
+.gallery-hero .hero-media img {
+  object-position: 50% 30%;
+}
+
+.gallery-hero .hero-overlay {
+  background:
+    linear-gradient(90deg, rgba(9, 19, 17, 0.78), rgba(9, 19, 17, 0.26) 58%, rgba(9, 19, 17, 0.1)),
+    linear-gradient(0deg, rgba(9, 19, 17, 0.58), rgba(9, 19, 17, 0.06) 48%);
+}
+
+@media (max-width: 620px) {
+  .gallery-hero {
+    min-height: 82vh;
+  }
+
+  .gallery-hero .hero-media img {
+    object-position: 62% 30%;
+  }
+}
